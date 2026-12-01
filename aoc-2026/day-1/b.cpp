@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+using ll = long long;
+
 auto read_input(std::ifstream &in) {
     std::vector<int> lines;
     std::string line;
@@ -14,14 +16,14 @@ auto read_input(std::ifstream &in) {
     return lines;
 }
 
-long long solve(auto input) {
-    long long solution = 1;
-    std::unordered_map<int, int> freq;
-    for (const long long x : input) {
+ll solve(auto input) {
+    ll solution = 1;
+    std::unordered_map<ll, int> freq;
+    for (const ll x : input) {
         freq[x]++;
     }
     assert(freq.size() != 0);
-    using P = std::pair<long long, long long>;
+    using P = std::pair<ll, ll>;
     auto cmp = [](const P &a, const P &b) { return a.second > b.second; };
     std::priority_queue<P, std::vector<P>, decltype(cmp)> pq(freq.begin(), freq.end(), cmp);
     for (int k = 0; k < 3; k++) {
@@ -32,12 +34,29 @@ long long solve(auto input) {
     return solution;
 }
 
+ll solve_optimal(auto input) {
+    std::unordered_map<ll, int> freq;
+    for (const ll x : input) {
+        freq[x]++;
+    }
+    assert(freq.size() != 0);
+    auto cmp = [&](const ll a, const ll b) { return freq[a] < freq[b]; };
+    std::sort(input.begin(), input.end(), cmp);
+    ll solution = 1;
+    int i = 0;
+    for (int k = 0; k < 3; k++) {
+        solution *= input[i];
+        i += freq[input[i]];
+    }
+    return solution;
+}
+
 int main() {
     std::ios::sync_with_stdio(0);
     std::cin.tie(0);
     std::ifstream in("./day-1/input.txt");
     std::ifstream ts("./day-1/test.txt");
-    std::clog << "test: " << solve(read_input(ts)) << "\n";
-    std::clog << "input: " << solve(read_input(in)) << "\n";
+    std::clog << "test: " << solve_optimal(read_input(ts)) << "\n";
+    std::clog << "input: " << solve_optimal(read_input(in)) << "\n";
     return 0;
 }

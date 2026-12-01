@@ -16,4 +16,4 @@ fi
 rm -rf ./build
 mkdir -p ./build/day-$day
 clang++ ./day-$day/$problem.cpp -o ./build/day-$day/$problem -std=c++20 -Wextra -O3
-./build/day-$day/$problem
+time ./build/day-$day/$problem
