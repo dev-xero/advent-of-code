@@ -32,10 +32,29 @@ long long solve(auto input) {
     return solution;
 }
 
+long long solve_optimal(auto input) {
+    std::unordered_map<long long, int> freq;
+    for (const long long x : input) {
+        freq[x]++;
+    }
+    assert(freq.size() != 0);
+    auto cmp = [&](const long long a, const long long b) { return freq[a] > freq[b]; };
+    std::sort(input.begin(), input.end(), cmp);
+    long long solution = 1;
+    int i = 0;
+    for (int k = 0; k < 3; k++) {
+        solution *= input[i];
+        i += freq[input[i]];
+    }
+    return solution;
+}
+
 int main() {
     std::ios::sync_with_stdio(0);
     std::cin.tie(0);
-    std::ifstream in("./day-1/test.txt");
-    std::clog << solve(read_input(in)) << "\n";
+    std::ifstream ts("./day-1/test.txt");
+    std::ifstream in("./day-1/input.txt");
+    std::clog << solve_optimal(read_input(ts)) << "\n";
+    std::clog << solve_optimal(read_input(in)) << "\n";
     return 0;
 }
