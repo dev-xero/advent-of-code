@@ -1,0 +1,8 @@
+- for every possible distance vector (a, b):
+    - where a in [1, N-1] and b in [0, N-1]
+- for the point p (row, col):
+   - find the adjacent point by displacement, q (row + a, col + b)
+   - find the adjacent rotated point from p (row - b, col + a)
+   - find the adjacent rotated point from q (row + a - b, col + b + a)
+- check that these points are within bounds
+- check that these points are trees (#)
