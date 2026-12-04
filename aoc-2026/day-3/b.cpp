@@ -38,8 +38,6 @@ auto solve(std::vector<std::string> input) {
     const int R = N - 1;
     for (int a = 1; a <= R; a++) {
         for (int b = 0; b <= R; b++) {
-            if (a == 0 && b == 0)
-                continue;
             for (int row = 0; row < M; row++) {
                 for (int col = 0; col < N; col++) {
                     if (exists(input, a, b, M, N, row, col)) {
