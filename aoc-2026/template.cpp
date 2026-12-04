@@ -1,3 +1,4 @@
+// https://github.com/dev-xero/advent-of-code/tree/main/aoc-2026
 #include <fstream>
 #include <iostream>
 #include <string>
